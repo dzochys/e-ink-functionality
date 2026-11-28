@@ -6,7 +6,7 @@ from datetime import datetime
 
 
 def get_departures(stop_name, num_departures):
-    """"""
+    """Request and return data for a given stop and given number of departures as an array (individual connections) of dictionaries (the specifications)."""
     # Loads the variables from .env file into the environment
     load_dotenv()
 
@@ -63,25 +63,50 @@ def get_departures(stop_name, num_departures):
             # Checks whether the scheduled departure time is present.
             if raw_dep_time == "":
                 print("Error. There is no departure time given!")
+
+                # Skips the current round of the loop if there is no departure time given.
+                continue
             else:
                 dt_dep_time = datetime.fromisoformat(raw_dep_time)
                 final_dep_time = dt_dep_time.strftime("%H:%M")
-                final_print = line + " | " + destination + " | " + str(final_dep_time) + " | " + delay_value
+                
+                final_dep_data = {
+                    "line_num": line,
+                    "destination": destination,
+                    "departure_time": str(final_dep_time),
+                    "delay": delay_value
+                }
         else:
             dt_dep_time = datetime.fromisoformat(raw_dep_time)
             final_dep_time = dt_dep_time.strftime("%H:%M")
-            final_print = line + " | " + destination + " | " + str(final_dep_time) + " | " + delay_value
 
-        # Checks whether the delay value is present. If not, it doesn't show the delay part.
+            final_dep_data = {
+                    "line_num": line,
+                    "destination": destination,
+                    "departure_time": str(final_dep_time),
+                    "delay": delay_value
+                }
+
+        # Checks whether the delay value is present. If not, it inserts the delay value as None.
         if delay_value == "":
-            final_print = line + " | " + destination + " | " + str(final_dep_time)
+            final_dep_data = {
+                    "line_num": line,
+                    "destination": destination,
+                    "departure_time": str(final_dep_time),
+                    "delay": None
+                }
         else:
-            final_print = line + " | " + destination + " | " + str(final_dep_time) + " | " + delay_value
+            final_dep_data = {
+                    "line_num": line,
+                    "destination": destination,
+                    "departure_time": str(final_dep_time),
+                    "delay": delay_value
+                }
 
 
-        formatted_deps[index] = final_print
+        formatted_deps[index] = final_dep_data
 
     return formatted_deps
 
 
-print(get_departures("Vozovna Střešovice", 6))
+# print(get_departures("Vozovna Střešovice", 6))

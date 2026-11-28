@@ -16,3 +16,5 @@ Po registraci a získání klíče jsem vyzkousel jsem prvni request Golemio API
 
 Připravil jsem si git ignore a .env, pro jednoduchou práci s API klíčem.
 Zavolal jsem pro data skrz API pomocí python skriptu a knihovny requests.
+
+Udelal jsem si funkci, ktera zavola pro data a pote je vrati zpracovana.
