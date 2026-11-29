@@ -1,7 +1,6 @@
 import os
 from dotenv import load_dotenv
 import requests
-import json
 from datetime import datetime
 
 
@@ -71,7 +70,7 @@ def get_departures(stop_name, num_departures):
                 final_dep_time = dt_dep_time.strftime("%H:%M")
                 
                 final_dep_data = {
-                    "line_num": line,
+                    "line": line,
                     "destination": destination,
                     "departure_time": str(final_dep_time),
                     "delay": delay_value
@@ -81,7 +80,7 @@ def get_departures(stop_name, num_departures):
             final_dep_time = dt_dep_time.strftime("%H:%M")
 
             final_dep_data = {
-                    "line_num": line,
+                    "line": line,
                     "destination": destination,
                     "departure_time": str(final_dep_time),
                     "delay": delay_value
@@ -90,14 +89,14 @@ def get_departures(stop_name, num_departures):
         # Checks whether the delay value is present. If not, it inserts the delay value as None.
         if delay_value == "":
             final_dep_data = {
-                    "line_num": line,
+                    "line": line,
                     "destination": destination,
                     "departure_time": str(final_dep_time),
                     "delay": None
                 }
         else:
             final_dep_data = {
-                    "line_num": line,
+                    "line": line,
                     "destination": destination,
                     "departure_time": str(final_dep_time),
                     "delay": delay_value
