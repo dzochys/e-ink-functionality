@@ -3,3 +3,7 @@
 
 # Ignore environment and secret files.
 .env
+
+# Ignore __pycache__
+__pycache__/
+*.py[cod]
