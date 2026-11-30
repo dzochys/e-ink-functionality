@@ -29,7 +29,7 @@
 
 
 import logging
-from . testing_config import epdconfig
+import epdconfig
 
 # Display resolution
 EPD_WIDTH       = 800
