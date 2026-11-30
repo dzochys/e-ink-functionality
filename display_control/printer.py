@@ -19,16 +19,16 @@ my_display.init()
 my_display.Clear()
 
 himage_black = Image.open('black_picture.jpg').convert('1')
-# himage_red = Image.open('red_picture.jpg').convert('1')
+himage_red = Image.open('red_picture.jpg').convert('1')
 
 # Check if the dimensions are right.
-if himage_black.size != (800, 480): # or himage_red.size != (800, 480):
+if himage_black.size != (800, 480) or himage_red.size != (800, 480):
     logging.warning("The image dimensions are not right. Resizing ...")
     himage_black = himage_black.resize((800, 480))
-    # himage_red = himage_red.resize((800, 480))
+    himage_red = himage_red.resize((800, 480))
 
 logging.info("Sending the image to the display...")
-my_display.display(my_display.getbuffer(himage_black)) # , my_display.getbuffer(himage_red)
+my_display.display(my_display.getbuffer(himage_black) , my_display.getbuffer(himage_red))
 
 logging.info("Display update done. Putting display to sleep...")
 time.sleep(2)
