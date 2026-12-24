@@ -58,5 +58,5 @@ draw_red.text(
 red_image.save(project_root / "required_files" / "current_red.png", "PNG")
 
 # Save the current data into the json file
-with open(project_root / "required_files" / "last_shown.json", "r", encoding="utf-8") as file:
+with open(project_root / "required_files" / "last_shown.json", "w", encoding="utf-8") as file:
     json.dump(received_data, file, indent=4, ensure_ascii=False)
