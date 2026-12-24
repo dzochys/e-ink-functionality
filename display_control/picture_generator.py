@@ -1,5 +1,6 @@
 import sys
 import os
+import json
 from pathlib import Path
 
 # Adds the project_root to sys.path so it can access other directories for imports.
@@ -55,3 +56,7 @@ draw_red.text(
 
 # Saves the red image into the existing file
 red_image.save(project_root / "required_files" / "current_red.png", "PNG")
+
+# Save the current data into the json file
+with open(project_root / "required_files" / "last_shown.json", "r", encoding="utf-8") as file:
+    json.dump(received_data, file, indent=4, ensure_ascii=False)
