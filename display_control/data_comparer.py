@@ -13,7 +13,12 @@ def compare_diff(data_to_compare):
     with open(project_root / "required_files" / "last_shown.json", "r", encoding="utf-8") as file:
         last_data = json.load(file)
 
-    if data_to_compare != last_data:
-        return True
+    if (project_root / "required_files" / "last_shown.json").exists() and (project_root / "required_files" / "last_shown.json").stat().st_size == 0:
+        print("The file is completely empty for now...")
+        last_data = json.load("")
     else:
-        return False
+
+        if data_to_compare != last_data:
+            return True
+        else:
+            return False
