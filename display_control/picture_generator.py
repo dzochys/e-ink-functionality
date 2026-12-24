@@ -41,10 +41,7 @@ draw_black.text(
     )
 
 # Saves the black image into the existing file
-with Image.open("required_files/current_black.png") as img:
-    edited_black = img.copy()
-
-edited_black.save("required_files/current_black.png", "PNG")
+black_image.save(project_root / "required_files" / "current_black.png", "PNG")
 
 # Making the draw object for the red image.
 draw_red = ImageDraw.Draw(red_image)
@@ -57,7 +54,4 @@ draw_red.text(
 )
 
 # Saves the red image into the existing file
-with Image.open("required_files/current_red.png") as img:
-    edited_red = img.copy()
-
-edited_red.save("required_files/current_black.png", "PNG")
+red_image.save(project_root / "required_files" / "current_red.png", "PNG")
