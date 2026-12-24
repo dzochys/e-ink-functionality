@@ -8,17 +8,18 @@ project_root = Path(__file__).resolve().parents[1]
 if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
+file_path = project_root / "required_files" / "last_shown.json"
+
 def compare_diff(data_to_compare):
+    # Load the file, if there is any issue leave it to edit the file
+    try:
+        with file_path.open("r", encoding="utf-8") as file:
+            last_data = json.load(file)
 
-    with open(project_root / "required_files" / "last_shown.json", "r", encoding="utf-8") as file:
-        last_data = json.load(file)
+    except (FileNotFoundError, json.JSONDecodeError):
+        print("The file does not exist, is empty or includes invalid JSON")
+        return True
 
-    if (project_root / "required_files" / "last_shown.json").exists() and (project_root / "required_files" / "last_shown.json").stat().st_size == 0:
-        print("The file is completely empty for now...")
-        last_data = json.load("")
-    else:
-
-        if data_to_compare != last_data:
-            return True
-        else:
-            return False
+    
+    # Compare the data
+    return data_to_compare != last_data
