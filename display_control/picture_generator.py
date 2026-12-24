@@ -12,8 +12,16 @@ fontdir = os.path.join(str(project_root), "required_files", "font")
 
 from PIL import Image, ImageDraw, ImageFont
 from api_calling import requester
+from display_control import data_comparer
 
-received_data = requester.get_departures("Vozovna Střešovice", 5)
+received_data = requester.get_departures("Vozovna Střešovice", 6)
+
+# Checks if there is a difference between the new data and the current data, if not it shuts down the script
+if data_comparer.compare_diff(received_data) == False:
+    print("The data is the same. Exiting the script...")
+    sys.exit()
+else:
+    print("The data is different. Continuing on...")
 
 black_image = Image.new('1', (800, 480), 255)
 red_image = Image.new('1', (800, 480), 255)
@@ -32,7 +40,11 @@ draw_black.text(
     fill = 0
     )
 
-black_image.save("black_picture.png", "PNG")
+# Saves the black image into the existing file
+with Image.open("required_files/current_black.png") as img:
+    edited_black = img.copy()
+
+edited_black.save("required_files/current_black.png", "PNG")
 
 # Making the draw object for the red image.
 draw_red = ImageDraw.Draw(red_image)
@@ -44,4 +56,8 @@ draw_red.text(
     fill = 0
 )
 
-red_image.save("red_picture.png", "PNG") # Saving the red image
+# Saves the red image into the existing file
+with Image.open("required_files/current_red.png") as img:
+    edited_red = img.copy()
+
+edited_red.save("required_files/current_black.png", "PNG")
