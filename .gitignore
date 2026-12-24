@@ -1,5 +1,8 @@
 # Ignore generated images.
-*.jpg
+*.png
+
+# Ignore the status json
+required_files/last_shown.json
 
 # Ignore environment and secret files.
 .env
