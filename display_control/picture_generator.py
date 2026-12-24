@@ -32,7 +32,7 @@ draw_black.text(
     fill = 0
     )
 
-black_image.save("black_picture.jpg", "JPEG")
+black_image.save("black_picture.png", "PNG")
 
 # Making the draw object for the red image.
 draw_red = ImageDraw.Draw(red_image)
@@ -44,4 +44,4 @@ draw_red.text(
     fill = 0
 )
 
-red_image.save("red_picture.jpg", "JPEG") # Saving the red image
+red_image.save("red_picture.png", "PNG") # Saving the red image

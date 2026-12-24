@@ -18,8 +18,8 @@ logging.info("Initializing (init and clear).")
 my_display.init()
 my_display.Clear()
 
-himage_black = Image.open('black_picture.jpg').convert('1')
-himage_red = Image.open('red_picture.jpg').convert('1')
+himage_black = Image.open('black_picture.png').convert('1')
+himage_red = Image.open('red_picture.png').convert('1')
 
 # Check if the dimensions are right.
 if himage_black.size != (800, 480) or himage_red.size != (800, 480):
